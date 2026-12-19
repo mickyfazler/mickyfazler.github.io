@@ -24,15 +24,7 @@ RULES FOR MODIFYING THIS FILE:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ScanKoro – Digital Shop Sticker Studio</title>
-
-<!-- Firebase Server Injection Tags -->
-<!-- In website mode, these stay as literal strings. In Firebase, Node.js injects the data. -->
-<meta name="server-mode" content="${typeof sellerId !== 'undefined' ? 'true' : 'false'}">
-<meta name="server-shop" content="${typeof displayName !== 'undefined' ? displayName : ''}">
-<meta name="server-qr" content="${typeof qrApiUrl !== 'undefined' ? qrApiUrl : ''}">
-<meta name="server-theme" content="${typeof themeColor !== 'undefined' ? themeColor : ''}">
-
+<title>KoiPie – Digital Shop Sticker Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@800;900&display=swap" rel="stylesheet">
@@ -64,66 +56,73 @@ RULES FOR MODIFYING THIS FILE:
   }
   
   .brand {
-    font-weight:700;
-    font-size:52px;
-    letter-spacing:-0.5px;
-    color:#000;
-    margin-top:28px;
-    z-index:3;
-    position:relative;
-    text-align:center;
-    width:100%;
-  }
-  .tagline {
-    font-size: 24px;
-    font-weight: 600;
-    color: rgba(0,0,0,.8);
-    margin-top: 2px;
+    font-weight: 900;
+    font-size: 50px;
+    letter-spacing: -1.2px;
+    color: #000;
+    margin-top: 32px;
     z-index: 3;
     position: relative;
-    letter-spacing: .2px;
+    text-align: center;
+    width: 100%;
+    line-height: 1.1;
   }
- .magnifier {
-    position:relative;
-    width:320px;
-    height:320px;
-    margin-top:14px;
-    z-index:5;
+  .tagline {
+    font-size: 22px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.75);
+    margin-top: 6px;
+    z-index: 3;
+    position: relative;
+    letter-spacing: 0.1px;
+    text-align: center;
+    width: 100%;
+  }
+
+  /* ===== MAGNIFIER: location-pin body + lens + angled handle ===== */
+  .magnifier {
+    position: relative;
+    width: 286px;
+    height: 330px;
+    margin-top: 22px;
+    z-index: 5;
     animation: float 6s ease-in-out infinite;
   }
   @keyframes float {
     0%,100% { transform: translateY(0) rotateZ(0); }
     50% { transform: translateY(-6px) rotateZ(-0.5deg); }
   }
- .lens {
+  .magnifier .mag-svg {
     position:absolute;
-    width:260px;
-    height:260px;
-    left:30px;
-    top:0;
-    border:22px solid #000;
+    left:-11px;
+    top:-11px;
+    width:308px;
+    height:352px;
+    display:block;
+    overflow:visible;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.18));
+  }
+  .lens {
+    position:absolute;
+    width:208px;
+    height:208px;
+    left:18px;
+    top:18px;
     border-radius:50%;
     background: var(--theme);
-    transition: background.3s ease;
+    transition: background .3s ease;
     display:grid;
     place-items:center;
-    box-shadow: inset 0 0 0 2px rgba(0,0,0,.06), 0 8px 20px rgba(0,0,0,.08);
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,.06);
     overflow:hidden;
   }
- .sticker-gloss {
-    position:absolute;
-    inset:0;
-    background: radial-gradient(420px 240px at 50% -40px, rgba(255,255,255,.45) 0%, rgba(255,255,255,.15) 30%, rgba(255,255,255,0) 60%);
-    pointer-events:none;
-    z-index:1;
-  }
-  .sticker-overlay {
-    position:absolute;
-    inset:0;
-    background: linear-gradient(180deg, rgba(255,255,255,.15), transparent 30%, transparent 70%, rgba(0,0,0,.04));
-    mix-blend-mode: multiply;
-    pointer-events:none;
-    z-index:1;
+  .lens img {
+    width:136px;
+    height:136px;
+    display:block;
+    position:relative;
+    z-index:2;
+    border-radius:8px;
   }
   .lens-shine {
     position:absolute;
@@ -144,27 +143,23 @@ RULES FOR MODIFYING THIS FILE:
     15% { opacity:.7; }
     30% { transform: translateX(120%) rotate(-18deg); opacity:0; }
   }
- .lens img {
-    width:150px;
-    height:150px;
-    display:block;
-    position:relative;
-    z-index:2;
-    border-radius:8px;
-  }
-  /* --- MODIFIED: Reduced handle size slightly --- */
- .handle {
+  /* ===== END MAGNIFIER ===== */
+
+  .sticker-gloss {
     position:absolute;
-    width:150px;
-    height:38px;
-    background:#000;
-    border-radius:19px;
-    left:226px;
-    top:222px;
-    transform:rotate(45deg);
-    transform-origin:left center;
-    box-shadow: 0 4px 10px rgba(0,0,0,.25);
-  } 
+    inset:0;
+    background: radial-gradient(420px 240px at 50% -40px, rgba(255,255,255,.45) 0%, rgba(255,255,255,.15) 30%, rgba(255,255,255,0) 60%);
+    pointer-events:none;
+    z-index:1;
+  }
+  .sticker-overlay {
+    position:absolute;
+    inset:0;
+    background: linear-gradient(180deg, rgba(255,255,255,.15), transparent 30%, transparent 70%, rgba(0,0,0,.04));
+    mix-blend-mode: multiply;
+    pointer-events:none;
+    z-index:1;
+  }
   .bottom {
     position:absolute;
     bottom:0;
@@ -175,9 +170,20 @@ RULES FOR MODIFYING THIS FILE:
     display:flex;
     align-items:center;
     justify-content:space-between;
+    gap:14px;
     padding:0 28px;
     z-index:4;
     box-shadow: 0 -10px 30px rgba(0,0,0,.08);
+  }
+
+  /* ===== SHOP NAME + TICK (adaptive fit) ===== */
+  .shop {
+    flex: 1 1 0;
+    min-width: 0;                 /* never grows with the text, so the pill never moves */
+    display: flex;
+    align-items: center;          /* tick stays vertically centered (middle of 2 lines) */
+    justify-content: flex-start;
+    gap: 8px;
   }
   .shop .name {
     font-family:'Hind Siliguri', sans-serif;
@@ -186,27 +192,28 @@ RULES FOR MODIFYING THIS FILE:
     color:#000;
     line-height:1.4;
     outline:none;
-    max-width:230px;
     white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
+    min-width:0;
+    flex: 0 1 auto;
+    text-align:left;
+    overflow-wrap: normal;
   }
+  .shop .name.two {
+    white-space: normal;
+    line-height: 1.3;
+    text-wrap: balance;
+    text-align: center;           /* two-line names are centered */
+    overflow-wrap: anywhere;      /* a long single word may break onto line 2 instead of shrinking */
+  }
+  .shop .name.two.trunc {
+    text-wrap: wrap;              /* truncated: fill line 1 fully, "…" ends line 2 */
+  }
+  .shop .name.brk { overflow-wrap: anywhere; }
   .shop .name:empty:before { content:'দোকানের নাম'; color:rgba(0,0,0,.3); }
   .shop .name:focus { background: rgba(0,0,0,.04); padding:0 4px; margin-left:-4px; border-radius:6px; }
-  .verified-badge { width: 26px; height: 26px; flex-shrink: 0; }
+  .verified-badge { width: 32px; height: 32px; flex-shrink: 0; }
+  /* ===== END SHOP NAME ===== */
 
-  /* --- MODIFIED: New premium pill design --- */
-  
-  .pill:active { 
-    transform: scale(.97) translateY(1px);
-    box-shadow: inset 0 1px 2px rgba(0,0,0,.15), 0 1px 2px rgba(0,0,0,.05);
-  }
-  .pill svg {
-    width: 16px;
-    height: 16px;
-    color: #555;
-    margin-bottom: 2px;
-  }
   .glass {
     background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
     backdrop-filter: blur(24px) saturate(140%);
@@ -228,70 +235,75 @@ RULES FOR MODIFYING THIS FILE:
     .magnifier, .lens-shine { animation: none !important; }
     .lens-shine { display: none !important; }
   }
- .pill {
-  background: linear-gradient(135deg, var(--theme) 0%, var(--theme) 100%);
-  color: var(--pill-text-color, #000);
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: 0.3px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 12px 22px 13px;
-  border-radius: 999px;
-  border: 2px solid rgba(0,0,0,.15);
-  box-shadow: 
-    inset 0 1px 0 rgba(255,255,255,.5),
-    inset 0 -1px 0 rgba(0,0,0,.12), /* <-- FIX: Changed the 2px blur to 0 for a crisp edge */
-    0 0 0 1px rgba(255,255,255,.1),
-    0 4px 14px rgba(0,0,0,.2),
-    0 2px 4px rgba(0,0,0,.15);
-  position: relative;
-  overflow: hidden;
-  transition: all .2s cubic-bezier(.4,0,.2,1);
-}
 
-.pill::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, 
-    rgba(255,255,255,.3) 0%, 
-    rgba(255,255,255,.08) 45%, 
-    transparent 50%, 
-    rgba(0,0,0,.05) 100%
-  );
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.pill::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -10%;
-  right: -10%;
-  height: 60%;
-  background: linear-gradient(180deg, rgba(255,255,255,.35), transparent);
-  filter: blur(6px);
-  pointer-events: none;
-  border-radius: 50%;
-}
-
-.pill svg {
-  width: 18px;
-  height: 18px;
-  color: inherit;
-  opacity: .85;
-  filter: drop-shadow(0 1px 1px rgba(0,0,0,.15));
-  flex-shrink: 0;
-}
-
-.pill span {
-  position: relative;
-  text-shadow: 0 1px 2px rgba(0,0,0,.08);
-}
+  /* ===== PILL: dark "Digital" badge with theme-colored icon chip + live dot ===== */
+  .pill {
+    color: #fff;
+    background: linear-gradient(180deg, #26262b 0%, #000 100%);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 9px 20px 9px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.14);
+    white-space: nowrap;
+    flex-shrink: 0;               /* pill is fixed: never squeezed or moved by the name */
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.22),
+      inset 0 -2px 4px rgba(0,0,0,.5),
+      0 6px 16px rgba(0,0,0,.28),
+      0 2px 4px rgba(0,0,0,.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .pill::before {               /* soft top sheen */
+    content: '';
+    position: absolute;
+    left: 8%; right: 8%; top: 0;
+    height: 45%;
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0));
+    border-radius: 999px;
+    pointer-events: none;
+  }
+  .pill-chip {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--theme);
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 -3px 5px rgba(0,0,0,.18), inset 0 2px 3px rgba(255,255,255,.55), 0 0 0 2px rgba(255,255,255,.14);
+  }
+  .pill-chip svg {
+    width: 20px;
+    height: 20px;
+    color: #000;
+    flex-shrink: 0;
+  }
+  .pill-chip .live-dot {         /* green "online" dot */
+    position: absolute;
+    top: -2px; right: -2px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 2px solid #000;
+    box-shadow: 0 0 6px rgba(34,197,94,.8);
+  }
+  .pill span {
+    position: relative;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,.5);
+    max-width: 150px;             /* very long button text can't push the name area */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body class="min-h-screen bg-[#020617] text-white selection:bg-[var(--theme)] selection:text-black">
@@ -311,7 +323,7 @@ RULES FOR MODIFYING THIS FILE:
             </svg>
           </div>
           <div>
-            <h1 class="text-xl sm:text-2xl font-black tracking-tight leading-none">ScanKoro</h1>
+            <h1 class="text-xl sm:text-2xl font-black tracking-tight leading-none">KoiPie</h1>
             <p class="text- uppercase tracking-[1.6px] text-white/50 font-semibold -mt-0.5">Digital Shop Sticker</p>
           </div>
         </div>
@@ -326,31 +338,43 @@ RULES FOR MODIFYING THIS FILE:
             <div class="sticker" id="sticker">
               <div class="sticker-gloss"></div>
               <div class="sticker-overlay"></div>
-              <div class="brand">ScanKoro</div>
+              <div class="brand">KoiPie</div>
               <div class="tagline font-bn">দোকানের সব পণ্য অনলাইনে দেখুন</div>
               
               <div class="magnifier">
+                <svg class="mag-svg" viewBox="-10 -10 280 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <g transform="translate(191.4 199.6) rotate(45)" fill="#000">
+                    <rect x="-18" y="-7.25" width="22" height="14.5"/>
+                    <path d="M0 -7.6 Q0 -13.6 6 -13.6 H79.5 A13.6 13.6 0 0 1 79.5 13.6 H6 Q0 13.6 0 7.6 Z"/>
+                  </g>
+                  <path d="M22.5 178 A111 111 0 1 1 199.5 178 L118 286 Q111 298 104 286 Z" fill="#000"/>
+                </svg>
                 <div class="lens">
-                <div class="lens-shine"></div>
-                  <img id="qr" alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=https://scankoro.com/s/mens-choice&format=png&margin=2&color=000000&bgcolor=FFEB3B">
+                  <div class="lens-shine"></div>
+                  <img id="qr" alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=https://koipie.com/s/mens-choice&format=png&margin=2&color=000000&bgcolor=FFEB3B">
                 </div>
-                <div class="handle"></div>
               </div>
 
               <div class="bottom">
-                <div class="shop flex items-center gap-2">
+                <div class="shop" id="shopBox">
                   <div class="name" id="shopNamePreview" contenteditable="true" spellcheck="false">মেনজ চয়েস</div>
-                  <svg class="verified-badge" id="verifiedBadge" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M24.5 14C24.5 19.799 19.799 24.5 14 24.5C8.20101 24.5 3.5 19.799 3.5 14C3.5 8.20101 8.20101 3.5 14 3.5C15.931 3.5 17.7492 4.00497 19.3334 4.88936" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
-                    <path d="M24.3076 5.8623L14.4999 15.6699L10.6621 11.832" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <svg class="verified-badge" id="verifiedBadge" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="vbGrad" x1="6" y1="2" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#4DB2FF"/>
+                        <stop offset="1" stop-color="#1565E0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M16.00 1.02 L16.59 1.07 L17.16 1.21 L17.72 1.44 L18.26 1.74 L18.77 2.07 L19.26 2.43 L19.73 2.77 L20.19 3.10 L20.66 3.37 L21.14 3.60 L21.63 3.78 L22.16 3.91 L22.71 4.01 L23.29 4.10 L23.89 4.19 L24.49 4.32 L25.08 4.49 L25.63 4.72 L26.14 5.03 L26.59 5.41 L26.97 5.86 L27.28 6.37 L27.51 6.92 L27.68 7.51 L27.81 8.11 L27.90 8.71 L27.99 9.29 L28.09 9.84 L28.22 10.37 L28.40 10.86 L28.63 11.34 L28.90 11.81 L29.23 12.27 L29.57 12.74 L29.93 13.23 L30.26 13.74 L30.56 14.28 L30.79 14.84 L30.93 15.41 L30.98 16.00 L30.93 16.59 L30.79 17.16 L30.56 17.72 L30.26 18.26 L29.93 18.77 L29.57 19.26 L29.23 19.73 L28.90 20.19 L28.63 20.66 L28.40 21.14 L28.22 21.63 L28.09 22.16 L27.99 22.71 L27.90 23.29 L27.81 23.89 L27.68 24.49 L27.51 25.08 L27.28 25.63 L26.97 26.14 L26.59 26.59 L26.14 26.97 L25.63 27.28 L25.08 27.51 L24.49 27.68 L23.89 27.81 L23.29 27.90 L22.71 27.99 L22.16 28.09 L21.63 28.22 L21.14 28.40 L20.66 28.63 L20.19 28.90 L19.73 29.23 L19.26 29.57 L18.77 29.93 L18.26 30.26 L17.72 30.56 L17.16 30.79 L16.59 30.93 L16.00 30.98 L15.41 30.93 L14.84 30.79 L14.28 30.56 L13.74 30.26 L13.23 29.93 L12.74 29.57 L12.27 29.23 L11.81 28.90 L11.34 28.63 L10.86 28.40 L10.37 28.22 L9.84 28.09 L9.29 27.99 L8.71 27.90 L8.11 27.81 L7.51 27.68 L6.92 27.51 L6.37 27.28 L5.86 26.97 L5.41 26.59 L5.03 26.14 L4.72 25.63 L4.49 25.08 L4.32 24.49 L4.19 23.89 L4.10 23.29 L4.01 22.71 L3.91 22.16 L3.78 21.63 L3.60 21.14 L3.37 20.66 L3.10 20.19 L2.77 19.73 L2.43 19.26 L2.07 18.77 L1.74 18.26 L1.44 17.72 L1.21 17.16 L1.07 16.59 L1.02 16.00 L1.07 15.41 L1.21 14.84 L1.44 14.28 L1.74 13.74 L2.07 13.23 L2.43 12.74 L2.77 12.27 L3.10 11.81 L3.37 11.34 L3.60 10.86 L3.78 10.37 L3.91 9.84 L4.01 9.29 L4.10 8.71 L4.19 8.11 L4.32 7.51 L4.49 6.92 L4.72 6.37 L5.03 5.86 L5.41 5.41 L5.86 5.03 L6.37 4.72 L6.92 4.49 L7.51 4.32 L8.11 4.19 L8.71 4.10 L9.29 4.01 L9.84 3.91 L10.37 3.78 L10.86 3.60 L11.34 3.37 L11.81 3.10 L12.27 2.77 L12.74 2.43 L13.23 2.07 L13.74 1.74 L14.28 1.44 L14.84 1.21 L15.41 1.07Z" fill="url(#vbGrad)"/>
+                    <path d="M9.6 16.6 L14.1 21 L22.6 11.6" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                <!-- MODIFIED: New premium pill with icon -->
                 <div class="pill" id="pillPreview">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+      <div class="pill-chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
   <path d="M21.9 10.6c.1-.4.1-.8.1-1.2 0-2.1-1.2-4-3-5L16.5 3c-.4-.2-.9-.4-1.4-.4h-6c-.5 0-1 .1-1.4.4L5.1 4.4c-1.9 1-3 2.9-3 5 0 .4 0 .8.1 1.2L3 13v7c0 .6.4 1 1 1h16c.6 0 1-.4 1-1v-7l.9-2.4zM7 19H5v-5h2v5zm5 0h-2v-5h2v5zm5 0h-2v-5h2v5zm2.4-8.8c-.5.5-1.2.8-1.9.8s-1.4-.3-1.9-.8c-.3-.3-.7-.3-1 0-.5.5-1.2.8-1.9.8s-1.4-.3-1.9-.8c-.3-.3-.7-.3-1 0-.5.5-1.2.8-1.9.8s-1.4-.3-1.9-.8L4.2 9c0-.3-.1-.7-.1-1 0-1.2.7-2.3 1.7-2.9L8.3 4c.2-.1.4-.2.7-.2h6c.2 0 .5.1.7.2l2.5 1.1c1.1.6 1.7 1.7 1.7 2.9 0 .3 0 .7-.1 1l-.4 1.2z"/>
-</svg>
+</svg><i class="live-dot"></i></div>
                     <span id="pillTextPreview">Digital Shop</span>
+                    <i class="live-dot"></i>
                 </div>
               </div>
             </div>
@@ -363,7 +387,7 @@ RULES FOR MODIFYING THIS FILE:
         <div class="glass rounded- border border-white/10 shadow-[0_20px_80px_rgba(0,0,0,.5)] overflow-hidden">
           <div class="p-6 sm:p-8">
             <h2 class="text- font-bold tracking-tight">কাস্টমাইজ করুন</h2>
-            <p class="text-white/60 text-sm mt-1.5 font-bn">আপনার দোকানের নাম ও লিংক দিয়ে স্টিকার বানান</p>
+            <p class="text-white/60 text-sm mt-1.5 font-bn">আপনার দোকানের নাম ও লিংক দিয়ে স্টিকার বানান</p>
 
             <div class="mt-7 space-y-5">
               <!-- Shop Name -->
@@ -396,7 +420,6 @@ RULES FOR MODIFYING THIS FILE:
               <!-- Pill Text -->
               <div>
                 <label class="text- font-semibold text-white/70 uppercase tracking-wider font-bn">বাটন লেখা</label>
-                <!-- MODIFIED: Updated default value to 'Digital Shop' -->
                 <input id="pillText" class="mt-2 w-full bg-black/40 border border-white/10 focus:border-[var(--theme)]/60 focus:ring-2 focus:ring-[var(--theme)]/20 outline-none rounded-2xl px-4 h-12 text- font-bn font-semibold" value="Digital Shop">
               </div>
 
@@ -436,7 +459,7 @@ RULES FOR MODIFYING THIS FILE:
     </main>
 
     <footer class="no-print mt-16 pb-8 text-center text- text-white/35">
-      © ScanKoro — Made for Bangladeshi shops. <span class="font-bn">স্ক্যান করো, সহজে কিনো</span>
+      © KoiPie — Made for Bangladeshi shops. <span class="font-bn">স্ক্যান করো, সহজে কিনো</span>
     </footer>
   </div>
 
@@ -455,7 +478,8 @@ RULES FOR MODIFYING THIS FILE:
   const customUrlInput = $('#customUrl');
   const pillTextInput = $('#pillText');
   const shopNamePreview = $('#shopNamePreview');
-  const pillTextPreview = $('#pillTextPreview'); // Target the span inside the pill
+  const shopBox = $('#shopBox');
+  const pillTextPreview = $('#pillTextPreview');
   const qrImg = $('#qr');
   const sticker = $('#sticker');
   const downloadBtn = $('#downloadBtn');
@@ -467,6 +491,98 @@ RULES FOR MODIFYING THIS FILE:
 
   let currentTheme = '#FFEB3B';
 
+  /* ================= ADAPTIVE NAME FIT =================
+     Font size is always 28px (big and readable, never shrunk):
+     1) fits on one line -> one line
+     2) otherwise two balanced lines, tick centered between them, bar grows taller
+     3) still too long: fill 2 lines and end with "…"
+     The pill has a fixed size, so it never moves.
+  ======================================================== */
+  const NAME_MAX = 28;      // normal font size
+  const TICK_W = 32, GAP = 8;
+  const PLACEHOLDER = 'দোকানের নাম';
+
+  const segmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
+    ? new Intl.Segmenter('bn', { granularity: 'grapheme' }) : null;
+  function graphemes(str) {
+    return segmenter ? Array.from(segmenter.segment(str), s => s.segment) : Array.from(str);
+  }
+
+  const BAR_MIN = 118;   // bottom bar height for one line
+  const BAR_PAD = 30;    // space above/below the text when the name is on two lines
+  const bottomBar = document.querySelector('.bottom');
+
+  // robust line counter (tolerates tiny line-box growth from mixed Bangla/Latin fonts)
+  function lineCount(el, size) { return Math.round(el.scrollHeight / (size * 1.3)); }
+
+  function fitName(allowTruncate = true) {
+    fitNameCore(allowTruncate);
+    // two lines -> taller bar; pill stays vertically centered automatically
+    const el = shopNamePreview;
+    const h = el.classList.contains('two')
+      ? Math.max(BAR_MIN, Math.ceil(el.offsetHeight) + BAR_PAD * 2)
+      : BAR_MIN;
+    bottomBar.style.height = h + 'px';
+  }
+
+  function fitNameCore(allowTruncate) {
+    const el = shopNamePreview;
+    const avail = Math.floor(shopBox.clientWidth - TICK_W - GAP);
+    if (avail <= 0) return;
+
+    if (allowTruncate) {
+      el.textContent = shopNameInput.value.trim() || PLACEHOLDER;
+    }
+
+    // reset: always the same big font, no shrinking
+    el.style.width = '';
+    el.style.maxWidth = avail + 'px';
+    el.style.fontSize = NAME_MAX + 'px';
+    el.classList.remove('two', 'brk');
+
+    const twoLineFits = () => el.scrollWidth <= avail && lineCount(el, NAME_MAX) <= 2;
+
+    // Stage 1: one line
+    if (el.scrollWidth <= avail) return;
+
+    // Stage 2: two lines, balanced
+    el.classList.add('two');
+    if (twoLineFits()) { shrinkWrap(avail, NAME_MAX); return; }
+
+    // Stage 3: fill both lines, then end with "…"
+    // (a very long word may break so the 2nd line is really used)
+    el.classList.add('brk');
+    if (!allowTruncate || twoLineFits()) { shrinkWrap(avail, NAME_MAX); return; }
+
+    const chars = graphemes(el.textContent);
+    let lo = 0, hi = chars.length;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      el.textContent = chars.slice(0, mid).join('').trimEnd() + '…';
+      if (twoLineFits()) lo = mid; else hi = mid - 1;
+    }
+    el.textContent = chars.slice(0, lo).join('').trimEnd() + '…';
+    shrinkWrap(avail, NAME_MAX);
+  }
+
+  // Make the text box exactly as wide as its longest line, so the tick sits
+  // right next to the text (no empty gap) and stays centered between 2 lines.
+  function shrinkWrap(avail, size) {
+    const el = shopNamePreview;
+    const scale = sticker.getBoundingClientRect().width / sticker.offsetWidth || 1;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const rects = Array.from(range.getClientRects()).filter(r => r.width > 0);
+    if (!rects.length) return;
+    const left = Math.min(...rects.map(r => r.left));
+    const right = Math.max(...rects.map(r => r.right));
+    const w = Math.min(avail, Math.ceil((right - left) / scale) + 4);
+    el.style.width = w + 'px';
+    // safety: if narrowing caused an extra line, undo it
+    if (lineCount(el, size) > 2) el.style.width = avail + 'px';
+  }
+  /* ================= END ADAPTIVE NAME FIT ================= */
+
   function slugify(str) {
     return str.toLowerCase().trim()
       .replace(/[^a-z0-9\u0980-\u09FF]+/g, '-')
@@ -477,22 +593,22 @@ RULES FOR MODIFYING THIS FILE:
     const custom = customUrlInput.value.trim();
     if (custom) return custom;
     const slug = slugify(shopSlugInput.value || shopNameInput.value);
-    return 'https://scankoro.com/s/' + slug;
+    return `https://koipie.com/s/${slug}`;
   }
 
   function updateQR() {
     const url = getShopUrl();
     const bgColor = currentTheme.replace('#', '');
-    const qrApi = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=' + encodeURIComponent(url) + '&format=png&margin=2&color=000000&bgcolor=' + bgColor;
+    const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(url)}&format=png&margin=2&color=000000&bgcolor=${bgColor}`;
     if (qrImg.src !== qrApi) {
       qrImg.src = qrApi;
     }
   }
 
   function updatePreview() {
-    shopNamePreview.textContent = shopNameInput.value || 'দোকানের নাম';
-    // MODIFIED: Update the text of the span inside the pill
     pillTextPreview.textContent = pillTextInput.value || 'Digital Shop';
+    // while typing directly on the sticker, don't rewrite the text under the cursor
+    fitName(document.activeElement !== shopNamePreview);
     updateQR();
     if (!shopSlugInput.dataset.touched) {
       shopSlugInput.value = slugify(shopNameInput.value);
@@ -512,17 +628,15 @@ function setTheme(color) {
   currentTheme = color;
   document.documentElement.style.setProperty('--theme', color);
   
-  // Smart text color based on background brightness
   const rgb = hexToRgb(color);
   const brightness = (rgb.r * 299 + rgb.g * 587 + rgb.b * 114) / 1000;
   const textColor = brightness > 160 ? '#000000' : '#FFFFFF';
-  const iconColor = brightness > 160 ? 'rgba(0,0,0,0.7)' : 'rgba(255,255,255,0.9)';
+  const iconColor = brightness > 160 ? '#000' : '#fff';
   
   document.documentElement.style.setProperty('--pill-text-color', textColor);
   
-  // Update pill icon color
   const pillIcon = document.querySelector('.pill svg');
-  if (pillIcon) pillIcon.style.color = iconColor;
+  if (pillIcon) pillIcon.style.color = '';
   
   [...themeSwatches.children].forEach(btn => {
     const isActive = btn.dataset.color === color;
@@ -534,7 +648,6 @@ function setTheme(color) {
   document.querySelector('.bg-decor > div:nth-child(2)').style.backgroundColor = color + '33';
   updateQR();
 }
-
   function showToast(msg) {
     toastMsg.textContent = msg;
     toast.style.opacity = '1';
@@ -548,9 +661,12 @@ function setTheme(color) {
 
   async function downloadPNG() {
     downloadBtn.disabled = true;
-    downloadBtn.querySelector('span').innerHTML = '<svg class="animate-spin" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".2" stroke-width="4" fill="none"/><path d="M12 2 a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg> তৈরি হচ্ছে...';
+    downloadBtn.querySelector('span').innerHTML = `<svg class="animate-spin" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".2" stroke-width="4" fill="none"/><path d="M12 2 a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg> তৈরি হচ্ছে...`;
     
     await document.fonts.ready;
+    // make sure the name is fitted with the final font before capturing
+    if (document.activeElement === shopNamePreview) shopNamePreview.blur();
+    else fitName(true);
     await new Promise(r => setTimeout(r, 150));
 
     const magnifier = sticker.querySelector('.magnifier');
@@ -569,12 +685,12 @@ function setTheme(color) {
     
     const link = document.createElement('a');
     const slug = slugify(shopSlugInput.value || 'shop');
-    link.download = 'scankoro-' + slug + '-sticker.png';
+    link.download = `koipie-${slug}-sticker.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
     
     downloadBtn.disabled = false;
-    downloadBtn.querySelector('span').innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> PNG ডাউনলোড';
+    downloadBtn.querySelector('span').innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> PNG ডাউনলোড`;
     showToast('PNG ডাউনলোড হয়েছে!');
   }
 
@@ -584,10 +700,16 @@ function setTheme(color) {
   customUrlInput.addEventListener('input', updatePreview);
   pillTextInput.addEventListener('input', updatePreview);
 
+  // Editing directly on the sticker: show the full text while editing, trim again on blur
+  shopNamePreview.addEventListener('focus', () => {
+    shopNamePreview.textContent = shopNameInput.value;
+    fitName(false);
+  });
   shopNamePreview.addEventListener('input', () => {
     shopNameInput.value = shopNamePreview.textContent;
     updatePreview();
   });
+  shopNamePreview.addEventListener('blur', () => fitName(true));
   shopNamePreview.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); shopNamePreview.blur(); }
   });
@@ -616,61 +738,33 @@ function setTheme(color) {
       const r = tiltWrap.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
-      sticker.style.transform = 'rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 6) + 'deg) translateZ(0)';
+      sticker.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateZ(0)`;
     });
     tiltWrap.addEventListener('mouseleave', () => {
       sticker.style.transform = 'rotateY(0) rotateX(0)';
     });
   }
 
-  // --- START INITIALIZATION ---
-  // Check if we are running via Firebase Puppeteer (Server Mode)
-  const metaServerMode = document.querySelector('meta[name="server-mode"]');
-  const isServer = metaServerMode && metaServerMode.content === 'true';
-
-  if (isServer) {
-    // We are in Firebase! Use the injected values directly and skip URL generation.
-    const sShop = document.querySelector('meta[name="server-shop"]').content;
-    const sQr = document.querySelector('meta[name="server-qr"]').content;
-    const sTheme = document.querySelector('meta[name="server-theme"]').content;
-
-    shopNamePreview.textContent = sShop || 'আমার দোকান';
-    if (sQr) qrImg.src = sQr;
-    
-    if (sTheme) {
-      currentTheme = sTheme;
-      document.documentElement.style.setProperty('--theme', sTheme);
-      
-      const rgb = hexToRgb(sTheme);
-      const brightness = (rgb.r * 299 + rgb.g * 587 + rgb.b * 114) / 1000;
-      const textColor = brightness > 160 ? '#000000' : '#FFFFFF';
-      const iconColor = brightness > 160 ? 'rgba(0,0,0,0.7)' : 'rgba(255,255,255,0.9)';
-      
-      document.documentElement.style.setProperty('--pill-text-color', textColor);
-      const pillIcon = document.querySelector('.pill svg');
-      if (pillIcon) pillIcon.style.color = iconColor;
-      document.querySelector('.bg-decor > div:nth-child(2)').style.backgroundColor = sTheme + '33';
-    }
-  } else {
-    // We are on the regular website. Init from URL params normally.
-    const params = new URLSearchParams(location.search);
-    const paramShop = params.get('shop');
-    const paramUrl = params.get('url');
-    const paramColor = params.get('color');
-    
-    if (paramShop) {
-      shopNameInput.value = decodeURIComponent(paramShop);
-      shopSlugInput.value = slugify(paramShop);
-    }
-    if (paramUrl) customUrlInput.value = paramUrl;
-    if (paramColor && /^#?[0-9a-f]{3,6}$/i.test(paramColor)) {
-      setTheme(paramColor.startsWith('#') ? paramColor : '#' + paramColor);
-    } else {
-      setTheme(currentTheme);
-    }
-
-    updatePreview();
+  // Init from URL params
+  const params = new URLSearchParams(location.search);
+  const paramShop = params.get('shop');
+  const paramUrl = params.get('url');
+  const paramColor = params.get('color');
+  if (paramShop) {
+    shopNameInput.value = decodeURIComponent(paramShop);
+    shopSlugInput.value = slugify(paramShop);
   }
+  if (paramUrl) customUrlInput.value = paramUrl;
+  if (paramColor && /^#?[0-9a-f]{3,6}$/i.test(paramColor)) {
+    setTheme(paramColor.startsWith('#') ? paramColor : '#' + paramColor);
+  } else {
+    setTheme(currentTheme);
+  }
+
+  updatePreview();
+  // re-fit once the Bangla font has actually loaded (measurements change with the font)
+  document.fonts.ready.then(() => fitName(document.activeElement !== shopNamePreview));
+  window.addEventListener('resize', () => fitName(document.activeElement !== shopNamePreview));
 </script>
 </body>
 </html>
